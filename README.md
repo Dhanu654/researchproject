@@ -1,65 +1,84 @@
 
-# Explainable DistilBERT-Based SQL Query Intelligence Using Integrated Gradients and Attention Analysis
+<div align="center">
 
-## Project Overview
+# Explainable DistilBERT-Based SQL Injection Detection
 
-This project presents an intelligent SQL Injection (SQLi) detection system using the DistilBERT-based deep learning model. It identifies potentially malicious SQL queries and distinguishes them from normal SQL queries.
+### Intelligent Cybersecurity Through Deep Learning and Explainable AI
 
-The system integrates Explainable Artificial Intelligence (XAI) techniques, including Integrated Gradients and Attention Analysis, to understand the model's prediction process and improve interpretability.
+<p>
+  <img src="https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white">
+  <img src="https://img.shields.io/badge/DistilBERT-NLP-orange">
+  <img src="https://img.shields.io/badge/PyTorch-Deep%20Learning-EE4C2C?logo=pytorch">
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi">
+  <img src="https://img.shields.io/badge/Explainable%20AI-XAI-8A2BE2">
+</p>
 
-## Objectives
+**Detect. Analyze. Explain.**
 
-- Detect SQL Injection attacks using DistilBERT.
-- Distinguish malicious SQL queries from legitimate SQL queries.
-- Utilize DistilBERT's contextual language representations.
-- Explain model predictions using Integrated Gradients.
-- Analyze attention patterns to identify important query tokens.
-- Provide an interactive dashboard for prediction and explanation.
+An AI-powered system that identifies SQL Injection attacks and provides insights into model predictions using Integrated Gradients and Attention Analysis.
+
+</div>
+
+---
+
+## About the Project
+
+SQL Injection is a critical web application security vulnerability that can allow attackers to manipulate database queries through malicious inputs.
+
+This project develops an intelligent SQL Injection detection system using **DistilBERT** to classify SQL queries as malicious or normal.
+
+What makes this project different is its integration of **Explainable Artificial Intelligence (XAI)**. Instead of presenting only a prediction, the system uses Integrated Gradients and Attention Analysis to provide insights into the tokens and patterns influencing the model's decisions.
 
 ## Key Features
 
-- DistilBERT-Based SQL Injection Detection
-- Contextual SQL Query Representation
-- Multi-Head Self-Attention Analysis
-- Integrated Gradients for Feature Attribution
-- Explainable AI-Based Predictions
-- Malicious and Normal Query Classification
-- Confidence Score Visualization
-- Interactive Dashboard Integration
+| Feature | Description |
+|---|---|
+| AI-Based Detection | DistilBERT-based SQL Injection classification |
+| Query Classification | Identifies malicious and normal SQL queries |
+| Integrated Gradients | Highlights influential input tokens |
+| Attention Analysis | Visualizes model attention patterns |
+| Confidence Analysis | Displays prediction confidence |
+| Interactive Dashboard | Presents detection and explanation results |
 
-## System Architecture
+## System Workflow
 
-The project consists of the following major components:
+```mermaid
+flowchart TD
+    A["SQL Query Input"] --> B["Preprocessing & Tokenization"]
+    B --> C["Fine-Tuned DistilBERT"]
+    C --> D["SQLi Classification"]
+    D --> E["Prediction & Confidence"]
+    C --> F["Integrated Gradients"]
+    C --> G["Attention Analysis"]
+    E --> H["Interactive Dashboard"]
+    F --> H
+    G --> H
+```
 
-1. **Data Processing:** Prepares and processes SQL query datasets for model training and evaluation.
+## Technology Stack
 
-2. **DistilBERT Model:** Utilizes the pretrained DistilBERT architecture to capture contextual patterns and representations in SQL queries.
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white">
+  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat&logo=pytorch&logoColor=white">
+  <img src="https://img.shields.io/badge/Hugging%20Face-FFD21E?style=flat&logo=huggingface&logoColor=black">
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat&logo=fastapi&logoColor=white">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black">
+  <img src="https://img.shields.io/badge/Node.js-339933?style=flat&logo=nodedotjs&logoColor=white">
+</p>
 
-3. **Classification:** Predicts whether an input SQL query is malicious or normal.
-
-4. **Explainable AI:** Uses Integrated Gradients and Attention Analysis to identify important tokens influencing model predictions.
-
-5. **Dashboard:** Displays prediction results, confidence scores and explanation visualizations.
-
-## Technologies Used
-
-- Python
-- DistilBERT
-- Hugging Face Transformers
-- PyTorch
-- Deep Learning
-- Integrated Gradients
-- Explainable Artificial Intelligence (XAI)
-- FastAPI
-- JavaScript / TypeScript
-- Node.js
-- HTML and CSS
+- **Programming:** Python
+- **Deep Learning:** DistilBERT, PyTorch
+- **NLP:** Hugging Face Transformers
+- **Explainability:** Integrated Gradients, Attention Analysis
+- **Backend:** FastAPI
+- **Frontend:** JavaScript / TypeScript
+- **Runtime:** Node.js
 
 ## Model Performance
 
-The reported evaluation results are:
+The following are the reported experimental results:
 
-| Evaluation Metric | Score |
+| Evaluation Metric | Performance |
 |---|---:|
 | Accuracy | 99.31% |
 | Precision | 99.24% |
@@ -68,13 +87,36 @@ The reported evaluation results are:
 
 ### Dataset Distribution
 
-- Training: 14,000 samples
-- Validation: 3,000 samples
-- Testing: 3,000 samples
+| Dataset | Samples |
+|---|---:|
+| Training | 14,000 |
+| Validation | 3,000 |
+| Testing | 3,000 |
+| **Total** | **20,000** |
 
-An additional independent evaluation achieved 20/20 correct predictions.
+**Additional Evaluation:** 20/20 correct predictions in an independent evaluation.
 
-*Note: These are reported experimental results. Ensure they correspond to the final DistilBERT model before publishing.*
+> These results must be verified against the final DistilBERT model and its evaluation records before publication.
+
+## Explainability & Results
+
+### 1. Attention Analysis
+
+Visualizes attention patterns to provide insights into how the model processes SQL query tokens.
+
+![Attention Analysis](attention_heatmap.png)
+
+### 2. Integrated Gradients
+
+Highlights input tokens that contribute to the model's prediction.
+
+![Integrated Gradients](integrated_gradients_visualization.png)
+
+### 3. Model Evaluation
+
+Confusion matrix illustrating classification performance.
+
+![Confusion Matrix](confusion_matrix.png)
 
 ## Project Structure
 
@@ -83,92 +125,67 @@ researchproject/
 │
 ├── backend/
 ├── frontend/
-├── evaluate_robust_model.py
+│
+├── attention_analysis.py
+├── integrated_gradients.py
+├── visualize_explanation.py
+│
+├── train_model.py
+├── train_augmented.py
 ├── fine_tune_controlled.py
 ├── fine_tune_robust.py
 ├── fine_tune_robust_v2.py
-├── train_augmented.py
+│
+├── evaluate_model.py
+├── evaluate_robust_model.py
+│
+├── attention_heatmap.png
+├── integrated_gradients_visualization.png
+├── confusion_matrix.png
+│
 ├── requirements.txt
+├── package.json
 ├── README.md
 └── .gitignore
 ```
 
-## Installation and Setup
+## Installation & Setup
 
-### 1. Clone the Repository
+### Prerequisites
 
-```bash
-git clone https://github.com/YOUR_USERNAME/researchproject.git
-```
+- Python 3.11
+- Node.js and npm
+- Git
 
-### 2. Navigate to the Project Directory
-
-```bash
-cd researchproject
-```
-
-### 3. Create a Virtual Environment
+### Steps:
 
 ```bash
 python -m venv .venv
-```
-
-### 4. Activate the Virtual Environment
-
-Windows:
-
-```bash
 .venv\Scripts\activate
-```
-
-### 5. Install Dependencies
-
-```bash
 python -m pip install -r requirements.txt
-```
-
-### 6. Run the Backend
-
-```bash
 python -m uvicorn backend.main:app --reload
 ```
 
-Backend URL:
+### Step 5: Start the Frontend
 
-```text
-http://127.0.0.1:8000
-```
+Navigate to the frontend directory and run the configured npm development command.
 
-API Documentation:
-
-```text
-http://127.0.0.1:8000/docs
-```
-
-### 7. Run the Frontend
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-## Applications
-
-- Web Application Security
-- SQL Injection Detection
-- Malicious Query Identification
-- Explainable Cybersecurity Systems
-- AI-Based Threat Analysis
 
 ## Future Enhancements
 
-- Improve detection across diverse SQL Injection attack patterns.
-- Enhance model generalization using diverse datasets.
-- Improve explanation visualizations.
+- Extend detection across diverse SQL Injection patterns.
+- Improve generalization across different SQL query structures.
+- Enhance token-level explanation visualizations.
 - Explore real-time SQL query monitoring.
-- Integrate with existing web application security systems.
+- Investigate integration with web application security systems.
 
+## Project Contribution
 
+This project explores the integration of contextual language modelling and Explainable AI for cybersecurity applications.
 
-This project is developed for academic and research purposes. It is intended to support SQL Injection detection and security analysis and should not be considered a replacement for established security controls.
+By combining DistilBERT-based detection with Integrated Gradients and Attention Analysis, it aims to make automated SQL Injection predictions more interpretable.
+
+---
+
+<div align="center">
+
