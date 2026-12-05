@@ -96,7 +96,7 @@ The following are the reported experimental results:
 
 **Additional Evaluation:** 20/20 correct predictions in an independent evaluation.
 
-> These results must be verified against the final DistilBERT model and its evaluation records before publication.
+
 
 ## Explainability & Results
 
